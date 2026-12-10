@@ -1,8 +1,21 @@
 ---
-- name: Configure ROOT environment for login shells
+- name: Create the local modulefiles directory
+  ansible.builtin.file:
+    path: /etc/modulefiles
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install the ROOT modulefile
   ansible.builtin.template:
-    src: root.sh.j2
-    dest: /etc/profile.d/root.sh
+    src: root.module.j2
+    dest: /etc/modulefiles/root
     owner: root
     group: root
     mode: "0644"
+
+- name: Remove the legacy ROOT login-shell configuration
+  ansible.builtin.file:
+    path: /etc/profile.d/root.sh
+    state: absent

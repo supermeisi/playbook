@@ -60,8 +60,10 @@ Downloaded source archives are cached directly in `/opt/root` and `/opt/geant4`.
 Each subfolder includes the package name and its configured version. The names
 follow `root_version` and `geant4_version`, keeping different versions in
 separate source, build and installation directories.
-The login-shell environment scripts load the installation selected by the
-playbook.
+The playbook installs Environment Modules and provides `geant4` and `root`
+modules for the selected installations. Load either environment in a shell
+with `module load geant4` or `module load root`; unload it with `module unload
+geant4` or `module unload root`.
 Override `root_base_dir` or `geant4_base_dir` to use another base location.
 
 To build and install both packages using this layout:

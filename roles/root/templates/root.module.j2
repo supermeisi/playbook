@@ -1,0 +1,7 @@
+#%Module1.0
+proc ModulesHelp { } {
+    puts stderr "Loads ROOT {{ root_version }}"
+}
+
+module-whatis "ROOT {{ root_version }}"
+source-sh bash "{{ root_prefix }}/bin/thisroot.sh"

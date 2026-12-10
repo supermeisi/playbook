@@ -1,8 +1,21 @@
 ---
-- name: Configure Geant4 environment for login shells
+- name: Create the local modulefiles directory
+  ansible.builtin.file:
+    path: /etc/modulefiles
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install the Geant4 modulefile
   ansible.builtin.template:
-    src: geant4.sh.j2
-    dest: /etc/profile.d/geant4.sh
+    src: geant4.module.j2
+    dest: /etc/modulefiles/geant4
     owner: root
     group: root
     mode: "0644"
+
+- name: Remove the legacy Geant4 login-shell configuration
+  ansible.builtin.file:
+    path: /etc/profile.d/geant4.sh
+    state: absent

@@ -5,6 +5,7 @@
       - binutils
       - cmake
       - dpkg-dev
+      - environment-modules
       - g++
       - gcc
       - git
