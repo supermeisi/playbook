@@ -1,0 +1,7 @@
+---
+# Ollama package repository settings
+ollama_repository: "deb [signed-by=/usr/share/keyrings/ollama.gpg] http://packages.ollama.com/stable/deb {{ os_family | default('debian') }} main"
+ollama_gpg_key: "https://packages.ollama.com/GPG-KEY-Ollama"
+
+# Ollama binary installation directory (if custom)
+# ollama_binary_dir: /usr/bin

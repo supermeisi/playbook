@@ -1,0 +1,27 @@
+---
+# Install Ollama using the official package repository
+- name: Add Ollama GPG key
+  ansible.builtin.gnupg_import:
+    id: ollama-key
+    source: "https://packages.ollama.com/GPG-KEY-Ollama"
+  tags: [ollama, install]
+
+- name: Add Ollama repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/ollama.gpg] http://packages.ollama.com/stable/deb {{ os_family | default('debian') }} main"
+    state: present
+    filename: ollama
+  tags: [ollama, install]
+
+- name: Update package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  tags: [ollama, install]
+
+# Install Ollama via apt (official method)
+- name: Install Ollama
+  ansible.builtin.apt:
+    name: ollama
+    state: present
+  tags: [ollama, install]

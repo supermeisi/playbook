@@ -96,3 +96,5 @@
       tags: [discord, flatpak, video, communication]
     - role: mattermost
       tags: [mattermost, flatpak, communication]
+    - role: ollama
+      tags: [ollama, install]
